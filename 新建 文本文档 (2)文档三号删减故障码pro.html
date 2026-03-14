@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI智能汽车维修服务平台</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* 导航栏样式 */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f39c12;
+        }
+
+        /* 英雄区样式 */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1555252333-9f8e92e65df9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        .btn {
+            background-color: #f39c12;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e67e22;
+        }
+
+        /* 通用板块样式 */
+        .section {
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .section-bg1 {
+            background-color: #f8f9fa;
+        }
+
+        .section-bg2 {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .section-bg2 .section-title {
+            color: white;
+        }
+
+        .card-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* 故障码查询面板 */
+        .code-search {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .code-search input {
+            width: 70%;
+            padding: 1rem;
+            font-size: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .code-search button {
+            padding: 1rem 2rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0 5px;
+        }
+
+        /* 数据流标签页样式 */
+        .tab-container {
+            margin-bottom: 1.5rem;
+            display: flex;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: #f5f7fa;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-btn.active {
+            background: white;
+            border-bottom: 2px solid #3498db;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 数据流表格样式 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th, .data-table td {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .data-table th {
+            background-color: #f5f7fa;
+            color: #2c3e50;
+        }
+
+        .normal {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .abnormal {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        #codeResult, #dataResult {
+            margin-top: 1.5rem;
+            text-align: left;
+            color: #333;
+            line-height: 1.8;
+            padding: 1rem;
+            background: #f5f7fa;
+            border-radius: 5px;
+            white-space: pre-line;
+        }
+        
+        /* 故障码结果高亮样式 */
+        #codeResult strong, #dataResult strong {
+            color: #2c3e50;
+            font-size: 1.05rem;
+        }
+
+        /* AI聊天窗口样式 */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #3498db;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-window {
+            width: 350px;
+            height: 500px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+        }
+
+        .chatbot-header {
+            background-color: #3498db;
+            color: white;
+            padding: 1rem;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-close {
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background-color: #f5f7fa;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 18px;
+            line-height: 1.4;
+        }
+
+        .user-message {
+            background-color: #3498db;
+            color: white;
+            margin-left: auto;
+        }
+
+        .ai-message {
+            background-color: #e1e8ed;
+            color: #333;
+            margin-right: auto;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .chatbot-input button {
+            margin-left: 0.8rem;
+            padding: 0.8rem 1.2rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        /* 新增：保养周期计算表单样式 */
+        .maintenance-form {
+            background: #f5f7fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .maintenance-form input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .maintenance-form button {
+            padding: 0.8rem 1.5rem;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .result-box {
+            background: #e8f4fd;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: left;
+            color: #2c3e50;
+        }
+
+        /* 新增：常见问题样式 */
+        .faq-item {
+            background: #f5f7fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            color: #666;
+            display: none;
+            padding-top: 0.5rem;
+        }
+
+        /* 新增：视频教程样式 */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* 新增：课程列表样式 */
+        .course-list {
+            text-align: left;
+        }
+
+        .course-item {
+            background: #f5f7fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #3498db;
+        }
+
+        .course-item h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-item a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            .nav-links li {
+                margin-left: 0;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .chatbot-window {
+                width: 90%;
+                right: 5%;
+            }
+            .code-search input {
+                width: 100%;
+            }
+            .tab-container {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">AI汽修服务平台</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#ai-service">AI智能服务</a></li>
+                <li><a href="#fault-code">故障诊断</a></li>
+                <li><a href="#car-care">养车服务</a></li>
+                <li><a href="#knowledge">汽修知识</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 首页 -->
+    <section class="hero" id="home">
+        <h1>AI智能汽车维修服务</h1>
+        <p>故障码查询、AI问诊、养车指南、专业知识，一站式汽车服务平台</p>
+        <a href="#fault-code" class="btn">立即查询故障码</a>
+    </section>
+
+    <!-- AI智能服务 -->
+    <section class="section section-bg1" id="ai-service">
+        <h2 class="section-title">AI智能服务</h2>
+        <div class="card-box">
+            <div class="card">
+                <i class="fas fa-robot"></i>
+                <h3>AI智能问诊</h3>
+                <p>24小时在线AI客服，快速解答汽车故障、保养、维修问题</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-brain"></i>
+                <h3>智能故障分析</h3>
+                <p>根据症状自动判断故障原因、维修方案、预估价格</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-calendar-check"></i>
+                <h3>智能预约</h3>
+                <p>AI自动匹配维修时间、技师、工位，无需等待</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 故障诊断 -->
+    <section class="section section-bg2" id="fault-code">
+        <h2 class="section-title">故障查询诊断</h2>
+        <div class="code-search">
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="switchTab('codeTab')">故障码查询</button>
+                <button class="tab-btn" onclick="switchTab('dataTab')">数据流分析</button>
+            </div>
+
+            <div id="codeTab" class="tab-content active">
+                <input type="text" id="faultInput" placeholder="输入故障码，如 P0300、U0100、P0171">
+                <button onclick="searchFaultCode()">立即查询</button>
+                <div id="codeResult">请输入故障码进行查询</div>
+            </div>
+
+            <div id="dataTab" class="tab-content">
+                <input type="text" id="dataInput" placeholder="输入要查询的数据流类型，如 发动机/氧传感器/CAN总线">
+                <button onclick="searchDataStream()">查询数据流</button>
+                <div id="dataResult">请输入数据流类型进行查询</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 养车服务（全面升级） -->
+    <section class="section section-bg1" id="car-care">
+        <h2 class="section-title">养车服务</h2>
+        <div class="card-box">
+            <!-- 保养周期提醒（新增计算功能） -->
+            <div class="card">
+                <i class="fas fa-oil-can"></i>
+                <h3>保养周期提醒</h3>
+                <p>输入车辆信息，自动计算下次保养时间和项目</p>
+                
+                <!-- 保养周期计算表单 -->
+                <div class="maintenance-form">
+                    <input type="text" id="carBrand" placeholder="车辆品牌（如：丰田/大众/本田）">
+                    <input type="text" id="carModel" placeholder="车型（如：卡罗拉/朗逸/思域）">
+                    <input type="text" id="carYear" placeholder="年份（如：2020/2022）">
+                    <input type="date" id="lastMaintenance" placeholder="上次保养日期">
+                    <input type="number" id="lastMileage" placeholder="上次保养里程（公里）">
+                    <button onclick="calculateMaintenance()">计算下次保养</button>
+                </div>
+                
+                <!-- 计算结果展示 -->
+                <div id="maintenanceResult" class="result-box" style="display: none;"></div>
+            </div>
+
+            <!-- 常规保养（新增常见问题） -->
+            <div class="card">
+                <i class="fas fa-wrench"></i>
+                <h3>常规保养</h3>
+                <p>小保养、大保养、全车检查、安全检测</p>
+                
+                <!-- 常规保养常见问题 -->
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            小保养包含哪些项目？ <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            小保养主要包含：更换机油、更换机油滤芯、全车油水检查、轮胎胎压检测、灯光检查、电瓶电压检测。经济型车小保养费用约300-600元，豪华车800-1500元。
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            大保养多久做一次？ <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            大保养一般每2年或4万公里进行一次，包含：机油三滤（机油滤、空气滤、空调滤）、刹车油更换、火花塞更换、变速箱油检查、冷却液更换、节气门清洗等。费用约800-2000元。
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            不同品牌机油有什么区别？ <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            矿物质油：价格低（100-150元/4L），更换周期5000公里；半合成油：性价比高（200-300元/4L），更换周期7500公里；全合成油：性能好（300-500元/4L），更换周期10000公里。建议根据车辆手册选择合适标号。
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            保养可以不在4S店做吗？ <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            可以。根据汽车三包法，只要使用合格的配件和机油，在正规维修店保养不影响整车质保。外面维修店保养费用通常比4S店低30%-50%，但要注意保留保养凭证和配件发票。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 安全养护（新增零部件养护） -->
+            <div class="card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>安全养护</h3>
+                <p>刹车系统、轮胎、电瓶、灯光等安全保障</p>
+                
+                <!-- 零部件养护指南 -->
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            刹车片如何养护？ <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            刹车片养护：每1万公里检查厚度（剩余＜3mm需更换），避免长时间踩刹车，定期清理刹车盘粉尘，刹车异响及时检查。前刹车片寿命约3-5万公里，后刹车片约5-8万公里，更换费用300-800元/轴。
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            轮胎日常养护要点？ <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            轮胎养护：每月检查胎压（参考车门标注值），每1万公里换位一次，每2万公里做动平衡，花纹深度＜1.6mm需更换，避免高速过坑，定期清理胎纹石子。轮胎寿命约4-6年，即使里程少也建议更换。
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            电瓶如何延长使用寿命？ <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            电瓶养护：避免熄火后使用用电设备，每周启动车辆怠速10分钟充电，定期清洁电瓶桩头氧化物，每年检查电瓶电压（正常12.6V以上）。电瓶寿命约3-4年，更换费用300-800元。
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            发动机冷却系统养护？ <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            冷却系统养护：每2年更换冷却液，定期检查水管是否老化渗漏，检查节温器工作状态，清理水箱表面杂物。冷却液建议使用原厂指定型号，避免混加不同品牌导致腐蚀。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 汽修知识（全面升级） -->
+    <section class="section section-bg2" id="knowledge">
+        <h2 class="section-title">汽修知识</h2>
+        <div class="card-box">
+            <!-- 维修教程（新增视频教程） -->
+            <div class="card">
+                <i class="fas fa-book"></i>
+                <h3>维修教程</h3>
+                <p>简单故障自己修，详细步骤+图文教学</p>
+                
+                <!-- 视频教程 -->
+                <div class="video-container">
+                    <iframe src="https://player.bilibili.com/player.html?aid=123456&bvid=BV1xx411c7m9&cid=1234567&page=1" allowfullscreen></iframe>
+                </div>
+                
+                <!-- 视频列表 -->
+                <div class="course-list">
+                    <div class="course-item">
+                        <h4>更换机油和机滤教程</h4>
+                        <p>时长：15分钟 | 难度：★☆☆☆☆</p>
+                        <a href="#" target="_blank">观看视频 →</a>
+                    </div>
+                    <div class="course-item">
+                        <h4>更换空气滤芯和空调滤芯</h4>
+                        <p>时长：8分钟 | 难度：★☆☆☆☆</p>
+                        <a href="#" target="_blank">观看视频 →</a>
+                    </div>
+                    <div class="course-item">
+                        <h4>刹车片更换全程教学</h4>
+                        <p>时长：25分钟 | 难度：★★★☆☆</p>
+                        <a href="#" target="_blank">观看视频 →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 工具使用（新增工具教程） -->
+            <div class="card">
+                <i class="fas fa-hammer"></i>
+                <h3>工具使用</h3>
+                <p>面对简单的故障情况，会自己使用工具进行维修</p>
+                
+                <!-- 工具使用视频 -->
+                <div class="video-container">
+                    <iframe src="https://player.bilibili.com/player.html?aid=654321&bvid=BV1yx411c7m8&cid=6543210&page=1" allowfullscreen></iframe>
+                </div>
+                
+                <!-- 常用工具教程 -->
+                <div class="course-list">
+                    <div class="course-item">
+                        <h4>套筒扳手使用方法</h4>
+                        <p>适用：拆卸螺栓、螺母 | 规格：8-32mm</p>
+                        <a href="#" target="_blank">查看教程 →</a>
+                    </div>
+                    <div class="course-item">
+                        <h4>扭矩扳手校准和使用</h4>
+                        <p>适用：按标准力矩紧固螺栓 | 精度：±3%</p>
+                        <a href="#" target="_blank">查看教程 →</a>
+                    </div>
+                    <div class="course-item">
+                        <h4>万用表检测汽车电路</h4>
+                        <p>适用：电压/电阻/电流测量 | 量程：0-20V</p>
+                        <a href="#" target="_blank">查看教程 →</a>
+                    </div>
+                    <div class="course-item">
+                        <h4>解码器读取故障码教程</h4>
+                        <p>适用：OBD-II接口 | 支持：主流车型</p>
+                        <a href="#" target="_blank">查看教程 →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 理论学习（新增课程） -->
+            <div class="card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>理论学习</h3>
+                <p>增加知识储备</p>
+                
+                <!-- 汽车维修课程列表 -->
+                <div class="course-list">
+                    <div class="course-item">
+                        <h4>汽车构造基础课程</h4>
+                        <p>课时：48小时 | 难度：★★☆☆☆</p>
+                        <p>内容：发动机、变速箱、底盘、电气系统基础</p>
+                        <a href="#" target="_blank">免费学习 →</a>
+                    </div>
+                    <div class="course-item">
+                        <h4>发动机故障诊断技术</h4>
+                        <p>课时：60小时 | 难度：★★★☆☆</p>
+                        <p>内容：故障码分析、数据流解读、异响诊断</p>
+                        <a href="#" target="_blank">报名学习 →</a>
+                    </div>
+                    <div class="course-item">
+                        <h4>汽车电路原理与检修</h4>
+                        <p>课时：72小时 | 难度：★★★★☆</p>
+                        <p>内容：电路图识读、传感器检测、CAN总线维修</p>
+                        <a href="#" target="_blank">报名学习 →</a>
+                    </div>
+                    <div class="course-item">
+                        <h4>新能源汽车维修技术</h4>
+                        <p>课时：80小时 | 难度：★★★★★</p>
+                        <p>内容：电池检测、电机控制、高压安全</p>
+                        <a href="#" target="_blank">报名学习 →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI聊天机器人 -->
+    <div class="chatbot-container">
+        <div class="chatbot-toggle" id="chatbotToggle">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3>AI汽修顾问</h3>
+                <span class="chatbot-close" id="chatbotClose"><i class="fas fa-times"></i></span>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message ai-message">
+                    您好！我是AI汽修顾问，支持：<br>
+                    • 故障码查询（含动力/通讯故障码）<br>
+                    • 故障问题解答<br>
+                    • 保养咨询<br>
+                    • 维修建议
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="输入问题或故障码...">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 故障码库（原有数据不变）
+        const faultCodeData = {
+            "P0300":{
+                code: "P0300",
+                phenomenon: "发动机抖动、怠速不稳、加速无力、故障灯闪烁、排气异响",
+                reason: "火花塞老化、点火线圈故障、喷油嘴堵塞、缸压不足、进气漏气",
+                diagnosis: "1. 读取失火数据确定故障缸；2. 检查火花塞间隙（正常0.6-0.8mm）；3. 互换点火线圈测试；4. 检测喷油嘴喷油脉宽；5. 测量气缸压力（≥8bar）",
+                cost: "火花塞更换：100-400元；点火线圈：200-800元/个；喷油嘴清洗：200-500元；缸压维修：1000-3000元；工时费：100-300元",
+                notice: "1. 故障灯闪烁时禁止继续行驶，避免损坏三元催化；2. 失火会导致油耗增加30%以上"
+            },
+            "P0171":{
+                code: "P0171",
+                phenomenon: "怠速抖、加速无力、回火、油耗升高、故障灯亮",
+                reason: "进气漏气、油泵压力低、空气流量计脏、喷油嘴堵塞、氧传感器故障",
+                diagnosis: "1. 检测燃油压力（怠速3-4bar）；2. 烟雾测试检查进气漏气；3. 清洗空气流量计；4. 读取氧传感器数据；5. 检查喷油嘴雾化情况",
+                cost: "进气漏气维修：100-500元；油泵更换：500-1500元；空流清洗/更换：200-800元；工时费：150-300元",
+                notice: "1. 混合气过稀会导致发动机过热；2. 优先检查进气歧管垫片和真空管是否漏气"
+            },
+            "U1000":{
+                code: "U1000",
+                phenomenon: "多个系统同时报故障、间歇性失灵、仪表黑屏、功能错乱",
+                reason: "CAN-H/CAN-L短路、断路、接触不良、电磁干扰、网关模块故障",
+                diagnosis: "1. 分段断开模块定位故障点；2. 检查CAN线屏蔽层是否接地；3. 检测网关模块通讯；4. 排查改装设备干扰",
+                cost: "CAN线修复：200-800元；网关模块更换：800-3000元；干扰排查：300-1000元；工时费：300-800元",
+                notice: "1. CAN总线故障会导致刹车/转向等安全系统失效；2. 维修后需清除所有模块故障码"
+            },
+            "U0001": {
+                code: "U0001",
+                phenomenon: "仪表乱跳、部分功能失效、无法进入系统、故障灯亮",
+                reason: "CAN-H 与 CAN-L 短路、总线终端电阻异常、线束破损、ECU 故障",
+                diagnosis: "1. 使用诊断仪读取全车网络故障；2. 关闭电源，用万用表测量 CAN 总线电阻（正常 60Ω 左右）；3. 分段断开模块排查短路节点；4. 检查 OBD 接口 6/14 脚电压；5. 检查总线终端电阻",
+                cost: "线束维修：经济型车 150～300 元，豪华车 400～800 元；ECU 维修：经济型车 500～1200 元，豪华车 2000～5000 元",
+                notice: "禁止带电插拔模块，避免扩大故障"
+            }
+        };
+
+        // 数据流数据库（原有数据不变）
+        const dataStreamData = {
+            "发动机": {
+                type: "发动机核心数据流",
+                table: `
+<table class="data-table">
+    <tr>
+        <th>参数名称</th>
+        <th>正常范围</th>
+        <th>异常值示例</th>
+        <th>异常原因</th>
+    </tr>
+    <tr>
+        <td>发动机转速</td>
+        <td>怠速700-800rpm</td>
+        <td class="abnormal">＜600rpm 或 ＞1000rpm</td>
+        <td>节气门积碳、怠速马达故障、真空泄漏</td>
+    </tr>
+    <tr>
+        <td>冷却液温度</td>
+        <td>80-90℃</td>
+        <td class="abnormal">＜70℃ 或 ＞100℃</td>
+        <td>节温器故障、水泵损坏、传感器故障</td>
+    </tr>
+    <tr>
+        <td>进气压力</td>
+        <td>怠速30-40kPa</td>
+        <td class="abnormal">＜20kPa 或 ＞50kPa</td>
+        <td>进气漏气、增压系统故障、传感器失效</td>
+    </tr>
+    <tr>
+        <td>燃油压力</td>
+        <td>怠速300-400kPa</td>
+        <td class="abnormal">＜200kPa 或 ＞500kPa</td>
+        <td>油泵故障、燃油滤芯堵塞、压力调节器失效</td>
+    </tr>
+    <tr>
+        <td>点火提前角</td>
+        <td>怠速8-15°</td>
+        <td class="abnormal">＜5° 或 ＞20°</td>
+        <td>爆震传感器故障、正时偏差、燃油品质差</td>
+    </tr>
+</table>
+                `,
+                notice: "1. 数据流需在热车状态下读取（水温85℃以上）；2. 急加速时进气压力应快速上升至100kPa以上；3. 燃油压力波动＞50kPa需检查油泵"
+            },
+            "氧传感器": {
+                type: "氧传感器数据流",
+                table: `
+<table class="data-table">
+    <tr>
+        <th>参数名称</th>
+        <th>正常范围</th>
+        <th>异常值示例</th>
+        <th>异常原因</th>
+    </tr>
+    <tr>
+        <td>前氧传感器电压</td>
+        <td>0.1-0.9V（快速波动）</td>
+        <td class="abnormal">固定0V/0.45V/1V</td>
+        <td>传感器失效、线路断路/短路、三元催化堵塞</td>
+    </tr>
+    <tr>
+        <td>后氧传感器电压</td>
+        <td>0.4-0.6V（稳定）</td>
+        <td class="abnormal">波动＞0.2V</td>
+        <td>三元催化失效、排气泄漏、传感器老化</td>
+    </tr>
+    <tr>
+        <td>氧传感器加热电压</td>
+        <td>12V（冷车）/0V（热车）</td>
+        <td class="abnormal">始终0V/12V</td>
+        <td>加热丝烧毁、保险丝熔断、ECU控制故障</td>
+    </tr>
+</table>
+                `,
+                notice: "1. 氧传感器需在发动机热车后（＞600秒）读取；2. 前氧传感器10秒内至少波动8次为正常；3. 后氧波动频繁说明三元催化效率低"
+            },
+            "CAN总线": {
+                type: "CAN总线通讯数据流",
+                table: `
+<table class="data-table">
+    <tr>
+        <th>参数名称</th>
+        <th>正常范围</th>
+        <th>异常值示例</th>
+        <th>异常原因</th>
+    </tr>
+    <tr>
+        <td>CAN-H电压</td>
+        <td>2.5-3.5V</td>
+        <td class="abnormal">＜2V 或 ＞4V</td>
+        <td>总线短路、模块故障、终端电阻异常</td>
+    </tr>
+    <tr>
+        <td>CAN-L电压</td>
+        <td>1.5-2.5V</td>
+        <td class="abnormal">＜1V 或 ＞3V</td>
+        <td>总线断路、接地不良、电磁干扰</td>
+    </tr>
+    <tr>
+        <td>总线电阻</td>
+        <td>58-62Ω</td>
+        <td class="abnormal">＜50Ω 或 ＞120Ω</td>
+        <td>终端电阻缺失/短路、模块内部故障</td>
+    </tr>
+    <tr>
+        <td>通讯速率</td>
+        <td>500kbps（高速）/125kbps（低速）</td>
+        <td class="abnormal">0bps 或 波动大</td>
+        <td>网关故障、线束屏蔽层失效、电源干扰</td>
+    </tr>
+</table>
+                `,
+                notice: "1. 测量CAN总线需关闭点火开关；2. CAN-H+CAN-L电压总和应≈5V；3. 逐个断开模块可定位故障节点"
+            },
+            "变速箱": {
+                type: "自动变速箱数据流",
+                table: `
+<table class="data-table">
+    <tr>
+        <th>参数名称</th>
+        <th>正常范围</th>
+        <th>异常值示例</th>
+        <th>异常原因</th>
+    </tr>
+    <tr>
+        <td>变速箱油温</td>
+        <td>80-90℃</td>
+        <td class="abnormal">＞110℃</td>
+        <td>散热器堵塞、油液不足、离合器打滑</td>
+    </tr>
+    <tr>
+        <td>油压</td>
+        <td>怠速800-1200kPa</td>
+        <td class="abnormal">＜600kPa</td>
+        <td>油泵磨损、调压阀故障、滤网堵塞</td>
+    </tr>
+    <tr>
+        <td>换挡电磁阀电流</td>
+        <td>0.5-1.2A</td>
+        <td class="abnormal">0A 或 ＞2A</td>
+        <td>电磁阀故障、线路短路、ECU驱动故障</td>
+    </tr>
+</table>
+                `,
+                notice: "1. 油温过高会导致变速箱保护模式；2. 换挡时油压应瞬间升高200-300kPa；3. 电磁阀电流异常会导致换挡延迟/冲击"
+            }
+        };
+
+        // 原有：故障码查询功能
+        function searchFaultCode() {
+            let code = document.getElementById("faultInput").value.trim().toUpperCase();
+            let res = document.getElementById("codeResult");
+            
+            if (faultCodeData[code]) {
+                let fault = faultCodeData[code];
+                let resultText = `
+<strong>故障码：</strong>${fault.code}
+<strong>故障现象：</strong>${fault.phenomenon}
+<strong>故障原因：</strong>${fault.reason}
+<strong>诊断流程：</strong>${fault.diagnosis}
+<strong>预估费用：</strong>${fault.cost}
+<strong>注意事项：</strong>${fault.notice}
+                `;
+                res.innerHTML = resultText;
+            } else {
+                res.innerHTML = "<strong>未找到该故障码！</strong><br>请输入正确格式，如 P0300、U0100、P0171";
+            }
+        }
+
+        // 原有：标签页切换函数
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // 原有：数据流查询函数
+        function searchDataStream() {
+            let input = document.getElementById("dataInput").value.trim();
+            let res = document.getElementById("dataResult");
+            
+            let matchedKey = null;
+            for (let key in dataStreamData) {
+                if (input.includes(key) || key.includes(input)) {
+                    matchedKey = key;
+                    break;
+                }
+            }
+
+            if (matchedKey) {
+                let data = dataStreamData[matchedKey];
+                let resultText = `
+<strong>数据流类型：</strong>${data.type}
+${data.table}
+<strong>检测注意事项：</strong>${data.notice}
+                `;
+                res.innerHTML = resultText;
+            } else {
+                res.innerHTML = `<strong>未找到该类型数据流！</strong><br>支持查询：发动机、氧传感器、CAN总线、变速箱`;
+            }
+        }
+
+        // 新增：保养周期计算函数
+        function calculateMaintenance() {
+            // 获取输入值
+            const brand = document.getElementById("carBrand").value;
+            const model = document.getElementById("carModel").value;
+            const year = document.getElementById("carYear").value;
+            const lastDate = document.getElementById("lastMaintenance").value;
+            const lastMileage = parseInt(document.getElementById("lastMileage").value);
+            
+            // 验证输入
+            if (!brand || !model || !year || !lastDate || isNaN(lastMileage)) {
+                alert("请填写完整的车辆信息！");
+                return;
+            }
+            
+            // 计算下次保养时间和里程
+            const lastDateObj = new Date(lastDate);
+            const nextDateObj = new Date(lastDateObj);
+            nextDateObj.setMonth(nextDateObj.getMonth() + 6); // 6个月保养周期
+            
+            // 根据品牌调整保养里程（不同品牌保养周期不同）
+            let mileageInterval = 5000; // 默认5000公里
+            if (["宝马", "奔驰", "奥迪", "保时捷"].includes(brand)) {
+                mileageInterval = 10000; // 豪华品牌1万公里
+            } else if (["丰田", "本田", "日产"].includes(brand)) {
+                mileageInterval = 7500; // 日系7500公里
+            }
+            
+            const nextMileage = lastMileage + mileageInterval;
+            
+            // 格式化日期
+            const nextDateStr = nextDateObj.toLocaleDateString();
+            
+            // 生成保养建议
+            let maintenanceItems = "更换机油、机油滤芯、检查空气滤芯、空调滤芯、刹车系统、轮胎、电瓶";
+            if (nextMileage - lastMileage >= 20000) {
+                maintenanceItems += "、更换火花塞、刹车油、变速箱油";
+            }
+            
+            // 显示结果
+            const resultDiv = document.getElementById("maintenanceResult");
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = `
+<strong>车辆信息：</strong>${year}款 ${brand} ${model}<br>
+<strong>上次保养：</strong>${lastDate}（${lastMileage}公里）<br>
+<strong>下次保养时间：</strong>${nextDateStr}<br>
+<strong>下次保养里程：</strong>${nextMileage}公里<br>
+<strong>建议保养项目：</strong>${maintenanceItems}<br>
+<strong>预估费用：</strong>${mileageInterval === 10000 ? "800-1500元" : "300-800元"}
+            `;
+        }
+
+        // 新增：FAQ展开/收起函数
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector("i");
+            
+            if (answer.style.display === "block") {
+                answer.style.display = "none";
+                icon.className = "fas fa-chevron-down";
+            } else {
+                answer.style.display = "block";
+                icon.className = "fas fa-chevron-up";
+            }
+        }
+
+        // AI聊天功能（保持不变）
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggle = document.getElementById('chatbotToggle');
+            const window = document.getElementById('chatbotWindow');
+            const close = document.getElementById('chatbotClose');
+            const messages = document.getElementById('chatbotMessages');
+            const input = document.getElementById('chatInput');
+            const send = document.getElementById('sendMessage');
+
+            toggle.addEventListener('click', () => window.style.display = window.style.display == 'flex' ? 'none' : 'flex');
+            close.addEventListener('click', () => window.style.display = 'none');
+
+            function addMsg(text, isUser) {
+                let div = document.createElement('div');
+                div.className = isUser ? 'message user-message' : 'message ai-message';
+                div.innerText = text;
+                messages.appendChild(div);
+                messages.scrollTop = messages.scrollHeight;
+            }
+
+            function sendMsg() {
+                let txt = input.value.trim();
+                if (!txt) return;
+                addMsg(txt, true);
+                input.value = '';
+
+                setTimeout(() => {
+                    let up = txt.toUpperCase();
+                    let reply = "请输入故障码（如P0300/U0100）或描述您的汽车问题";
+                    
+                    if (faultCodeData[up]) {
+                        let fault = faultCodeData[up];
+                        reply = `故障码：${fault.code}\n故障现象：${fault.phenomenon}\n故障原因：${fault.reason}\n预估费用：${fault.cost}`;
+                    } else if (txt.includes("保养")) {
+                        reply = "小保养：机油+机滤（300-800元）；大保养：机油三滤+刹车油+火花塞（800-2000元）\n注意：不同品牌车型费用差异较大";
+                    } else if (txt.includes("异响")) {
+                        reply = "异响分发动机、底盘、刹车三类：\n1. 发动机异响：检查机油、正时、气门\n2. 底盘异响：检查悬挂、球头、减震器\n3. 刹车异响：检查刹车片、刹车盘";
+                    } else if (txt.includes("电瓶")) {
+                        reply = "电瓶一般用3-4年，亏电可搭电（50-100元），老化需更换（300-800元）\n注意：熄火后不要长时间使用用电设备";
+                    }
+                    addMsg(reply, false);
+                }, 700);
+            }
+
+            send.addEventListener('click', sendMsg);
+            input.addEventListener('keypress', e => e.key == 'Enter' && sendMsg());
+        });
+
+        // 平滑滚动（保持不变）
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
